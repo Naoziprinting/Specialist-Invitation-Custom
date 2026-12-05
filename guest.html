@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Tamu Undangan | Naozi Printing</title>
-    <link rel="icon" href="img/bismillah.png" type="image/png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1f24'/%3E%3Cpath d='M12 20h40v24H12z' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml" />
     <style>
         :root { --ios-bg: #fdf6f6; --ios-accent: #8785a2; --ios-card: #FFFFFF; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--ios-bg); padding: 20px; margin: 0; color: #1c1c1e; }
@@ -135,9 +135,9 @@
         }
 
         function init() {
-            apiGet('getSettings', { event: EVENT_ID })
-                .then(data => {
-                    settings = data;
+            apiPost('getSettings', { eventId: EVENT_ID, pin: activePin })
+                .then(res => {
+                    settings = res && res.data ? res.data : res;
                     const t = settings && settings.type ? settings.type.value : 'wedding';
                     const r = settings && settings.religion ? settings.religion.value : 'islam';
                     const rawWa = settings.wa_message && settings.wa_message.value ? settings.wa_message.value : '';
@@ -187,8 +187,9 @@
 
         function refreshList() {
             const list = document.getElementById('guestList');
-            apiGet('getGuests', { event: EVENT_ID, pin: activePin })
-                .then(guests => {
+            apiPost('getGuests', { eventId: EVENT_ID, pin: activePin })
+                .then(res => {
+                    const guests = res && res.data ? res.data : res;
                     if (!Array.isArray(guests) || guests.length === 0) {
                         showGuestListMessage(list, 'Belum ada tamu.', '#8e8e93');
                         return;

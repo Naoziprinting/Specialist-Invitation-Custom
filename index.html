@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Undangan Digital | Interactive Adventure" />
   <meta property="og:description" content="Sebuah perjalanan sakral menanti. Hadiri dan jadilah bagian dari babak baru kisah kami." />
-  <link rel="icon" href="img/bismillah.png" type="image/png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1f24'/%3E%3Cpath d='M12 20h40v24H12z' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml" />
 
   <!-- Adventure Typography: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
   </div>
 
   <!-- Audio Latar -->
-  <audio loop preload="auto" id="lagu" src="audio/audio.mp3"></audio>
+  <audio loop preload="none" id="lagu" src="audio/audio.mp3"></audio>
 
   <!-- =======================================================================
        MAIN TITLE SCREEN (START SCREEN GATE)
@@ -67,8 +67,8 @@
       </div>
 
       <p class="start-subtitle" id="open-title">The Wedding of</p>
-      <h1 id="open-names" class="start-title text-gold-gradient">Aril &amp; Cici</h1>
-      <span class="start-date" id="open-date">Sabtu, 8 Februari 2025</span>
+      <h1 id="open-names" class="start-title text-gold-gradient">Mempelai Pria &amp; Wanita</h1>
+      <span class="start-date" id="open-date">Segera Hadir</span>
 
       <div class="start-guest-scroll">
         <div class="start-guest-label">Summoned Adventurer</div>
@@ -132,10 +132,10 @@
     <div class="hero-content">
       <div class="section-quest-tag" id="hero-quest-tag">&#10022; Main Quest Unlocked &#10022;</div>
       <p class="start-subtitle mb-1" id="hero-title">The Wedding of</p>
-      <h1 id="hero-names" class="hero-names-display text-gold-gradient">Aril &amp; Cici</h1>
+      <h1 id="hero-names" class="hero-names-display text-gold-gradient">Mempelai Pria &amp; Wanita</h1>
       <div class="hero-date-banner">
         <span>&#9733;</span>
-        <span id="hero-date">Sabtu, 8 Februari 2025</span>
+        <span id="hero-date">Segera Hadir</span>
         <span>&#9733;</span>
       </div>
 
@@ -207,11 +207,11 @@
               <img id="groom-img" src="img/img9.jpg" alt="Mempelai Pria" />
             </div>
             <span class="hero-class-badge">Guardian of Vows &bull; Groom</span>
-            <h3 id="groom-fullname" class="hero-fullname">Muhammad Nazril Mokodompit</h3>
-            <p class="hero-nickname" id="groom-nickname-wrap">"<span id="groom-nickname">Aril</span>"</p>
+            <h3 id="groom-fullname" class="hero-fullname">Nama Mempelai Pria</h3>
+            <p class="hero-nickname" id="groom-nickname-wrap">"<span id="groom-nickname">Pria</span>"</p>
             <p class="hero-lineage fw-semibold mb-1" id="groom-order">Putra Pertama</p>
             <p class="hero-lineage mb-0">
-              Bapak <span id="groom-father">Hamsa Mokodompit</span> &amp; Ibu <span id="groom-mother">Serli Mokodompit</span>
+              Bapak <span id="groom-father">Nama Ayah Mempelai Pria</span> &amp; Ibu <span id="groom-mother">Nama Ibu Mempelai Pria</span>
             </p>
             <p id="groom-address-container" class="mt-2 mb-0 small fst-italic" style="display: none; color: var(--text-muted);">
               Origin: <span id="groom-address"></span>
@@ -238,11 +238,11 @@
               <img id="bride-img" src="img/img8.jpg" alt="Mempelai Wanita" />
             </div>
             <span class="hero-class-badge">Keeper of Light &bull; Bride</span>
-            <h3 id="bride-fullname" class="hero-fullname">Cici Puspitasari Dakotalot</h3>
-            <p class="hero-nickname" id="bride-nickname-wrap">"<span id="bride-nickname">Cici</span>"</p>
+            <h3 id="bride-fullname" class="hero-fullname">Nama Mempelai Wanita</h3>
+            <p class="hero-nickname" id="bride-nickname-wrap">"<span id="bride-nickname">Wanita</span>"</p>
             <p class="hero-lineage fw-semibold mb-1" id="bride-order">Putri Pertama</p>
             <p class="hero-lineage mb-0">
-              Bapak <span id="bride-father">Nopol Dakotalot</span> &amp; Ibu <span id="bride-mother">Rina Buntuan, S.Pd.</span>
+              Bapak <span id="bride-father">Nama Ayah Mempelai Wanita</span> &amp; Ibu <span id="bride-mother">Nama Ibu Mempelai Wanita</span>
             </p>
             <p id="bride-address-container" class="mt-2 mb-0 small fst-italic" style="display: none; color: var(--text-muted);">
               Origin: <span id="bride-address"></span>
@@ -532,35 +532,24 @@
         <h2 class="section-title text-gold-gradient" id="ui-chest-title">Treasure Chest</h2>
         <div class="compass-divider"><span class="compass-divider-icon">&#9830;</span></div>
         <p class="section-subtitle">
-          Doa restu Anda adalah harta paling berharga bagi kami. Namun jika Anda ingin menitipkan tanda kasih, silakan buka peti berikut.
+          Doa restu Anda adalah harta paling berharga bagi kami. Namun jika Anda ingin menitipkan tanda kasih, dapat melalui rekening berikut.
         </p>
       </div>
 
       <div class="chest-stage reveal-on-scroll">
-        <div id="chest-closed" class="chest-trigger-box" onclick="openTreasureChest()" role="button" tabindex="0">
-          <div class="chest-icon-anim">
-            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" viewBox="0 0 16 16">
-              <path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2l-2.218-.887zm3.564 1.426L5.596 5 8 5.961 14.154 3.5l-2.404-.961zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6z" />
-            </svg>
-          </div>
-          <h4 class="font-display text-gold-gradient mb-2">Ancient Supply Chest</h4>
-          <p class="small mb-3" style="color: var(--text-secondary);">Ketuk untuk membuka peti tanda kasih digital</p>
-          <span class="btn-game">Open Treasure Chest</span>
-        </div>
-
-        <div id="chest-opened" class="ornate-card chest-loot-panel">
+        <div id="chest-opened" class="ornate-card chest-loot-panel is-open">
           <span class="ornate-corner ornate-corner-tl"></span>
           <span class="ornate-corner ornate-corner-tr"></span>
           <span class="ornate-corner ornate-corner-bl"></span>
           <span class="ornate-corner ornate-corner-br"></span>
 
-          <img id="gift-bank-logo" src="img/Bank_BSG.png" height="48" alt="Logo Bank" class="mx-auto mb-2" style="object-fit: contain;" />
-          <h5 id="gift-bank" class="font-display text-gold-gradient mb-3">BSG</h5>
+          <img id="gift-bank-logo" src="img/Bank_Central_Asia.svg" height="48" alt="Logo Bank" class="mx-auto mb-2" style="object-fit: contain;" />
+          <h5 id="gift-bank" class="font-display text-gold-gradient mb-3">BCA</h5>
 
           <div class="mb-3">
-            <input type="text" value="02702090005226" class="norek-input" id="rek1" readonly onclick="copyAcc()" />
+            <input type="text" value="-" class="norek-input" id="rek1" readonly onclick="copyAcc()" />
           </div>
-          <p class="mb-4" style="color: var(--text-secondary);">a/n <strong id="gift-name" class="text-light">Rina Buntuan</strong></p>
+          <p class="mb-4" style="color: var(--text-secondary);">a/n <strong id="gift-name" class="text-light">Nama Pemilik Rekening</strong></p>
 
           <button type="button" class="btn-game" id="salin1" onclick="copyAcc()">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -657,7 +646,7 @@
             </p>
             <h5 id="closing-greeting" class="font-display text-light mb-2">Wassalamualaikum Wr. Wb.</h5>
             <h2 class="hero-names-display text-gold-gradient mb-0" style="font-size: clamp(2rem, 5vw, 3rem);" id="footer-names">
-              Aril &amp; Cici
+              Mempelai Pria &amp; Wanita
             </h2>
           </div>
         </div>
@@ -677,17 +666,7 @@
 
             <div class="section-quest-tag">Guild Alliance</div>
             <h3 class="font-display text-gold-gradient mb-4">Turut Mengundang</h3>
-            <div id="turut-mengundang-text">
-              Kel. Ibu Meti Paputungan (Pj. Sangadi Bai) | Kel. Bapak Mursid Mamonto, S.Pd (Camat Nuangan) | Kel. Bapak
-              Toni Ololah, S.Pd (Anggota DPRD Boltim) | Kel. Bapak Wahyudi H. Daumpung, SE (Anggota DPRD Boltim) | Kel.
-              Bapak Yusri Damopolii, S.Pd MM (Kadis Dikbud Boltim) | Kel. Ibu Haslinda Kadengkang, SE (Kadis DAGKOP
-              Boltim) | Kel. Bapak Hi. S.Kadengkang (Mantan Anggota DPRD Boltim) | Kel. Bapak Yoldi Mamonto, S.Pd (Kabid
-              SD DIKBUD Boltim) | Kel. Bapak Dharman Dg Matara, S.Hut (Kabid INOVTEK BRIDA Boltim) | Kel. Bapak Zaenal
-              Mamonto (Ketua BPD Bai) | Kel. Ibu Afriyanti Hasan, S.Pd (Kepsek SDN Bai) | Kel. Bapak La Ode Ala (Kepsek
-              SMP Satap Bai) | Kel. Bapak Suhamdi Dakotalot (Pembantu PPN Kec. Nuangan) | Kel. Bapak W. R Paputungan
-              (Mantan Sangadi Bai) | Kel. Bapak Muslim Paputungan (Imam Masjid Bai) | Kel. Bapak Rijal Dakotalot
-              (Keluarga) | Kel. Bapak Nune Wakulu (Kadus 3 Desa Bai) | Kel. Bapak Ime Paputungan (Guhanga Desa Bai)
-            </div>
+            <div id="turut-mengundang-text"></div>
           </div>
         </div>
       </div>

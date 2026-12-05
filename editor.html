@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editor Undangan Premium | Naozi Printing</title>
-    <link rel="icon" href="img/bismillah.png" type="image/png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1f24'/%3E%3Cpath d='M12 20h40v24H12z' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml" />
     <style>
         :root { --ios-bg: #fdf6f6; --ios-accent: #8785a2; --ios-card: #FFFFFF; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--ios-bg); padding: 20px; color: #1c1c1e; padding-bottom: 110px; margin: 0; }
@@ -108,14 +108,7 @@
             </div>
             <div class="form-group">
                 <label>Preset Palet Warna</label>
-                <select id="theme_preset" onchange="applyPalettePreset(this.value)">
-                    <option value="lilac-pink">Lilac Pink (Default)</option>
-                    <option value="sage-green">Sage Botanical</option>
-                    <option value="navy-gold">Royal Navy &amp; Gold</option>
-                    <option value="terracotta">Warm Terracotta</option>
-                    <option value="maroon-classic">Maroon Classic</option>
-                    <option value="custom">Custom Warna Sendiri</option>
-                </select>
+                <select id="theme_preset" onchange="applyPalettePreset(this.value)"></select>
             </div>
             <div class="form-group">
                 <label>Kustomisasi Warna</label>
@@ -128,23 +121,13 @@
             </div>
             <div class="form-group">
                 <label>Pasangan Font (Tipografi)</label>
-                <select id="font_pairing_select" onchange="applyFontPairing(this.value)">
-                    <option value="romantic-classic">Romantic Classic (Dancing Script + Open Sans)</option>
-                    <option value="modern-editorial">Modern Editorial (Playfair Display + Plus Jakarta Sans)</option>
-                    <option value="luxury-serif">Luxury Serif (Cormorant Garamond + Montserrat)</option>
-                    <option value="heritage-serif">Heritage Classic (Cinzel Decorative + Lora)</option>
-                </select>
+                <select id="font_pairing_select" onchange="applyFontPairing(this.value)"></select>
                 <input type="hidden" id="theme_font_heading" value="Dancing Script">
                 <input type="hidden" id="theme_font_body" value="Open Sans">
             </div>
             <div class="form-group">
                 <label>Tema Ornamen &amp; Pembatas</label>
-                <select id="theme_ornament">
-                    <option value="wave-soft">Gelombang Lembut (Default)</option>
-                    <option value="floral-botanical">Floral &amp; Daun Minimalis</option>
-                    <option value="islamic-arch">Lengkung Islami (Arch)</option>
-                    <option value="minimal-line">Garis Geometris Modern</option>
-                </select>
+                <select id="theme_ornament"></select>
             </div>
         </div>
 
@@ -392,7 +375,7 @@
         }
 
         function onReligionChange(rel) {
-            const defaultEventNames = {
+            const defaultWeddingEvents = {
                 islam: 'Akad Nikah',
                 kristen: 'Pemberkatan Nikah',
                 katolik: 'Sakramen Perkawinan',
@@ -401,17 +384,43 @@
                 khonghucu: 'Upacara Pernikahan',
                 umum: 'Upacara Pernikahan'
             };
+            const defaultKhitanEvents = {
+                islam: { e1: 'Walimatul Khitan', e2: 'Syukuran Khitanan' },
+                kristen: { e1: 'Doa & Prosesi Khitanan', e2: 'Syukuran Khitanan' },
+                katolik: { e1: 'Doa & Prosesi Khitanan', e2: 'Syukuran Khitanan' },
+                hindu: { e1: 'Prosesi Khitanan', e2: 'Resepsi Khitanan' },
+                buddha: { e1: 'Prosesi Khitanan', e2: 'Resepsi Khitanan' },
+                khonghucu: { e1: 'Prosesi Khitanan', e2: 'Resepsi Khitanan' },
+                umum: { e1: 'Prosesi Khitanan', e2: 'Resepsi Khitanan' }
+            };
             const e1 = document.getElementById('event_1_name');
+            const e2 = document.getElementById('event_2_name');
             const isWedding = document.getElementById('type').value === 'wedding';
             if (e1 && isWedding) {
-                const knownDefaults = Object.values(defaultEventNames);
+                const knownDefaults = Object.values(defaultWeddingEvents);
                 if (!e1.value || knownDefaults.includes(e1.value.trim())) {
-                    e1.value = defaultEventNames[rel] || 'Akad Nikah';
+                    e1.value = defaultWeddingEvents[rel] || 'Akad Nikah';
                 }
-                e1.placeholder = 'Nama Acara (Contoh: ' + (defaultEventNames[rel] || 'Akad Nikah') + ')';
+                e1.placeholder = 'Nama Acara (Contoh: ' + (defaultWeddingEvents[rel] || 'Akad Nikah') + ')';
+            } else if (!isWedding) {
+                const kDef = defaultKhitanEvents[rel] || defaultKhitanEvents.islam;
+                const knownK1 = ['Akad Nikah', 'Walimatul Khitan', 'Doa & Prosesi Khitanan', 'Prosesi Khitanan'];
+                const knownK2 = ['Resepsi', 'Syukuran Khitanan', 'Resepsi Khitanan'];
+                if (e1) {
+                    if (!e1.value || knownK1.includes(e1.value.trim())) {
+                        e1.value = kDef.e1;
+                    }
+                    e1.placeholder = 'Nama Acara (Contoh: ' + kDef.e1 + ')';
+                }
+                if (e2) {
+                    if (!e2.value || knownK2.includes(e2.value.trim())) {
+                        e2.value = kDef.e2;
+                    }
+                    e2.placeholder = 'Nama Acara (Contoh: ' + kDef.e2 + ')';
+                }
             }
             const waEl = document.getElementById('wa_message');
-            if (waEl && (!waEl.value || waEl.value.includes('untuk menghadiri acara kami.'))) {
+            if (waEl && (!waEl.value || waEl.value.includes('untuk menghadiri acara'))) {
                 resetWaTemplateFromEditor();
             }
         }
@@ -488,8 +497,9 @@
         }
 
         function loadData() {
-            apiGet('getSettings', { event: EVENT_ID })
-                .then(data => {
+            apiPost('getSettings', { eventId: EVENT_ID, pin: activePin })
+                .then(res => {
+                    const data = res && res.data ? res.data : res;
                     Object.keys(data).forEach(key => {
                         const el = document.getElementById(key);
                         if (el) {
@@ -546,17 +556,20 @@
             const lbl2 = document.getElementById('lbl-event-2');
             const e1Input = document.getElementById('event_1_name');
             const e2Input = document.getElementById('event_2_name');
-            if (lbl1) lbl1.textContent = isWedding ? 'Acara 1 (Akad / Utama)' : 'Acara 1 (Walimatul Khitan / Utama)';
-            if (lbl2) lbl2.textContent = isWedding ? 'Acara 2 (Resepsi / Acara Sekunder)' : 'Acara 2 (Syukuran / Hiburan)';
+            const rel = (document.getElementById('religion') && document.getElementById('religion').value) || 'islam';
+            const khitanE1Default = rel === 'islam' ? 'Walimatul Khitan' : (rel === 'kristen' || rel === 'katolik' ? 'Doa & Prosesi Khitanan' : 'Prosesi Khitanan');
+            const khitanE2Default = (rel === 'islam' || rel === 'kristen' || rel === 'katolik') ? 'Syukuran Khitanan' : 'Resepsi Khitanan';
+            if (lbl1) lbl1.textContent = isWedding ? 'Acara 1 (Akad / Utama)' : 'Acara 1 (' + khitanE1Default + ' / Utama)';
+            if (lbl2) lbl2.textContent = isWedding ? 'Acara 2 (Resepsi / Acara Sekunder)' : 'Acara 2 (' + khitanE2Default + ' / Hiburan)';
             if (e1Input) {
-                e1Input.placeholder = isWedding ? 'Nama Acara (Contoh: Akad Nikah)' : 'Nama Acara (Contoh: Walimatul Khitan)';
-                if (!isWedding && e1Input.value.trim() === 'Akad Nikah') e1Input.value = 'Walimatul Khitan';
-                if (isWedding && e1Input.value.trim() === 'Walimatul Khitan') e1Input.value = 'Akad Nikah';
+                e1Input.placeholder = isWedding ? 'Nama Acara (Contoh: Akad Nikah)' : 'Nama Acara (Contoh: ' + khitanE1Default + ')';
+                if (!isWedding && e1Input.value.trim() === 'Akad Nikah') e1Input.value = khitanE1Default;
+                if (isWedding && ['Walimatul Khitan', 'Doa & Prosesi Khitanan', 'Prosesi Khitanan'].includes(e1Input.value.trim())) e1Input.value = 'Akad Nikah';
             }
             if (e2Input) {
-                e2Input.placeholder = isWedding ? 'Nama Acara (Contoh: Resepsi)' : 'Nama Acara (Contoh: Syukuran Khitanan)';
-                if (!isWedding && e2Input.value.trim() === 'Resepsi') e2Input.value = 'Syukuran Khitanan';
-                if (isWedding && e2Input.value.trim() === 'Syukuran Khitanan') e2Input.value = 'Resepsi';
+                e2Input.placeholder = isWedding ? 'Nama Acara (Contoh: Resepsi)' : 'Nama Acara (Contoh: ' + khitanE2Default + ')';
+                if (!isWedding && e2Input.value.trim() === 'Resepsi') e2Input.value = khitanE2Default;
+                if (isWedding && ['Syukuran Khitanan', 'Resepsi Khitanan'].includes(e2Input.value.trim())) e2Input.value = 'Resepsi';
             }
 
             const turutInput = document.getElementById('turut_mengundang');

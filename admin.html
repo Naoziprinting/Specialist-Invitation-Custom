@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Super Admin Undangan | Naozi Printing</title>
-    <link rel="icon" href="img/bismillah.png" type="image/png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1f24'/%3E%3Cpath d='M12 20h40v24H12z' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23d4af37' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml" />
     <style>
         :root { --ios-bg: #f5f5f9; --ios-accent: #8785a2; --ios-card: #FFFFFF; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--ios-bg); padding: 20px; margin: 0; color: #1c1c1e; }
@@ -153,31 +153,25 @@
                     </select>
                 </div>
                 <div>
+                    <label>Genre UI/UX Pengalaman Undangan</label>
+                    <select id="new-genre"></select>
+                </div>
+                <div>
                     <label>Preset Palet Warna</label>
                     <select id="new-palette">
                         <option value="lilac-pink">Lilac Pink</option>
-                        <option value="sage-green">Sage Botanical</option>
-                        <option value="navy-gold">Royal Navy &amp; Gold</option>
-                        <option value="terracotta">Warm Terracotta</option>
-                        <option value="maroon-classic">Maroon Classic</option>
                     </select>
                 </div>
                 <div>
                     <label>Pasangan Font</label>
                     <select id="new-font">
                         <option value="romantic-classic">Romantic Classic</option>
-                        <option value="modern-editorial">Modern Editorial</option>
-                        <option value="luxury-serif">Luxury Serif</option>
-                        <option value="heritage-serif">Heritage Classic</option>
                     </select>
                 </div>
                 <div>
                     <label>Tema Ornamen</label>
                     <select id="new-ornament">
                         <option value="wave-soft">Gelombang Lembut</option>
-                        <option value="floral-botanical">Floral &amp; Daun Minimalis</option>
-                        <option value="islamic-arch">Lengkung Islami (Arch)</option>
-                        <option value="minimal-line">Garis Geometris Modern</option>
                     </select>
                 </div>
             </div>
@@ -215,6 +209,7 @@
         let slugManuallyEdited = false;
 
         window.onload = function() {
+            populateSelectFromMap(document.getElementById('new-genre'), window.NAOZI_THEMES.gameGenres, false);
             populateSelectFromMap(document.getElementById('new-palette'), window.NAOZI_THEMES.palettes, false);
             populateSelectFromMap(document.getElementById('new-font'), window.NAOZI_THEMES.fontPairings, false);
             populateSelectFromMap(document.getElementById('new-ornament'), window.NAOZI_THEMES.ornaments, false);
@@ -243,8 +238,9 @@
             btn.innerText = 'Memverifikasi...';
             errEl.style.display = 'none';
 
-            apiGet('listEvents', { superKey: key })
-                .then(events => {
+            apiPost('listEvents', { superKey: key })
+                .then(res => {
+                    const events = res && res.data ? res.data : res;
                     superKey = key;
                     sessionStorage.setItem(SUPER_KEY_STORAGE, superKey);
                     document.getElementById('auth-overlay').style.display = 'none';
@@ -321,8 +317,8 @@
 
         function loadEvents() {
             const listEl = document.getElementById('events-list');
-            apiGet('listEvents', { superKey: superKey })
-                .then(onEventsLoaded)
+            apiPost('listEvents', { superKey: superKey })
+                .then(res => onEventsLoaded(res && res.data ? res.data : res))
                 .catch(err => showListMessage(listEl, err.message, '#ff3b30'));
         }
 
@@ -456,6 +452,7 @@
             const brideName = document.getElementById('new-bride').value.trim();
             const khitanName = document.getElementById('new-khitan').value.trim();
             const cloneFrom = document.getElementById('new-clone').value;
+            const gameGenre = document.getElementById('new-genre').value;
             const paletteKey = document.getElementById('new-palette').value;
             const fontKey = document.getElementById('new-font').value;
             const ornament = document.getElementById('new-ornament').value;
@@ -488,6 +485,7 @@
                 brideName: brideName,
                 khitanName: khitanName,
                 cloneFrom: cloneFrom,
+                gameGenre: gameGenre,
                 themePreset: paletteKey,
                 primaryColor: pal.primary,
                 secondaryColor: pal.secondary,
