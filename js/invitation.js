@@ -69,9 +69,9 @@
     }
   }
 
-  function updateCountdown(dateStr) {
-    const target = dateStr ? new Date(dateStr) : new Date(2026, 4, 20, 11, 0);
-    const validDate = isNaN(target.getTime()) ? new Date(2026, 4, 20, 11, 0) : target;
+  function updateCountdown(dateStr, tzLabel) {
+    const parsed = typeof parseEventDateWithTz === "function" ? parseEventDateWithTz(dateStr, tzLabel) : new Date(dateStr);
+    const validDate = parsed && !isNaN(parsed.getTime()) ? parsed : new Date(2026, 5, 20, 11, 0);
     const wrap = document.querySelector(".simply-countdown");
     if (!wrap || typeof simplyCountdown !== "function") return;
     wrap.replaceChildren();
@@ -103,21 +103,12 @@
     document.body.classList.remove("start-locked");
 
     if (startScreen) {
+      startScreen.setAttribute("aria-hidden", "true");
       startScreen.classList.add("is-entering");
       setTimeout(() => {
         startScreen.style.display = "none";
       }, 850);
     }
-  };
-
-  // =========================================================================
-  // INTERACTIVE TREASURE CHEST (DIGITAL GIFT)
-  // =========================================================================
-  window.openTreasureChest = function () {
-    const closedEl = document.getElementById("chest-closed");
-    const openedEl = document.getElementById("chest-opened");
-    if (closedEl) closedEl.style.display = "none";
-    if (openedEl) openedEl.classList.add("is-open");
   };
 
   // =========================================================================
@@ -129,13 +120,16 @@
     const dateKey = eventNum === 2 ? "event_2_date" : "event_1_date";
     const endKey = eventNum === 2 ? "event_2_date_end" : "event_1_date_end";
 
-    const rawStart = settings[dateKey] && settings[dateKey].value ? settings[dateKey].value : "2026-05-20T09:00";
+    const rawStart = settings[dateKey] && settings[dateKey].value ? settings[dateKey].value : "2026-06-20T09:00";
     const rawEnd = settings[endKey] && settings[endKey].value ? settings[endKey].value : "";
+    const tzLabel = (settings.timezone_label && settings.timezone_label.value) || "WITA";
 
-    const startDate = new Date(rawStart);
-    const validStart = isNaN(startDate.getTime()) ? new Date(2026, 4, 20, 9, 0) : startDate;
-    const endDate = rawEnd ? new Date(rawEnd) : new Date(validStart.getTime() + 2 * 60 * 60 * 1000);
-    const validEnd = isNaN(endDate.getTime()) ? new Date(validStart.getTime() + 2 * 60 * 60 * 1000) : endDate;
+    const parsedStart = typeof parseEventDateWithTz === "function" ? parseEventDateWithTz(rawStart, tzLabel) : new Date(rawStart);
+    const validStart = parsedStart && !isNaN(parsedStart.getTime()) ? parsedStart : new Date(2026, 5, 20, 9, 0);
+    const parsedEnd = rawEnd
+      ? (typeof parseEventDateWithTz === "function" ? parseEventDateWithTz(rawEnd, tzLabel) : new Date(rawEnd))
+      : null;
+    const validEnd = parsedEnd && !isNaN(parsedEnd.getTime()) ? parsedEnd : new Date(validStart.getTime() + 2 * 60 * 60 * 1000);
 
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const eventTitle = `${titleEl ? titleEl.innerText : "Acara"} — ${document.getElementById("hero-names").innerText}`;
@@ -307,6 +301,72 @@
     },
   };
 
+  const KHITAN_RELIGION_PRESETS = {
+    islam: {
+      title: "Tasyakuran Khitanan",
+      badge: "✦ Tasyakuran Khitanan ✦",
+      intro: "Kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara tasyakuran khitanan putra kami:",
+      ayat: '"Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat, ya Tuhan kami, perkenankanlah doaku."',
+      source: "- QS. Ibrahim 40 -",
+      defaultEvent1: "Walimatul Khitan",
+      defaultEvent2: "Syukuran Khitanan",
+    },
+    kristen: {
+      title: "Acara Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan penuh rasa syukur kepada Tuhan Yang Maha Kasih, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Didiklah orang muda menurut jalan yang patut baginya, maka pada masa tuanya pun ia tidak akan menyimpang dari pada jalan itu."',
+      source: "- Amsal 22:6 -",
+      defaultEvent1: "Doa & Prosesi Khitanan",
+      defaultEvent2: "Syukuran Khitanan",
+    },
+    katolik: {
+      title: "Acara Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan penuh rasa syukur atas kasih Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Anak-anak adalah milik pusaka daripada Tuhan, dan buah kandungan adalah suatu upah yang berharga."',
+      source: "- Mazmur 127:3 -",
+      defaultEvent1: "Doa & Prosesi Khitanan",
+      defaultEvent2: "Syukuran Khitanan",
+    },
+    hindu: {
+      title: "Acara Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan memanjatkan puji syukur ke hadapan Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Semoga ananda tumbuh menjadi anak yang suputra, berbudi pekerti luhur, sehat, bijaksana, serta membawa kebahagiaan bagi keluarga dan sesama."',
+      source: "- Doa & Harapan Orang Tua -",
+      defaultEvent1: "Prosesi Khitanan",
+      defaultEvent2: "Resepsi Khitanan",
+    },
+    buddha: {
+      title: "Acara Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan penuh cinta kasih dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Semoga ananda senantiasa diberkahi kesehatan, kebijaksanaan, cinta kasih, dan tumbuh menjadi pribadi yang membawa kedamaian bagi semua makhluk."',
+      source: "- Doa & Harapan Orang Tua -",
+      defaultEvent1: "Prosesi Khitanan",
+      defaultEvent2: "Resepsi Khitanan",
+    },
+    khonghucu: {
+      title: "Acara Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan penuh rasa syukur kepada Tian Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Semoga ananda tumbuh menjadi pribadi yang berbakti, berbudi luhur, jujur, serta senantiasa dilimpahi kesehatan dan kebahagiaan."',
+      source: "- Doa & Harapan Orang Tua -",
+      defaultEvent1: "Prosesi Khitanan",
+      defaultEvent2: "Resepsi Khitanan",
+    },
+    umum: {
+      title: "Undangan Khitanan",
+      badge: "✦ Undangan Khitanan ✦",
+      intro: "Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara khitanan putra kami:",
+      ayat: '"Semoga ananda tumbuh sehat, kuat, cerdas, berbakti kepada orang tua, serta menjadi pribadi yang membanggakan dan membawa kebaikan bagi sesama."',
+      source: "- Doa & Harapan Orang Tua -",
+      defaultEvent1: "Prosesi Khitanan",
+      defaultEvent2: "Resepsi Khitanan",
+    },
+  };
+
   function renderPage() {
     // Terapkan Tema (Warna Aksen, Font, Ornamen & Atmosfer) dari Editor
     if (typeof applyThemeFromSettings === "function") {
@@ -317,10 +377,11 @@
     const isWedding = rawType !== "khitan" && rawType !== "khitanan";
     const religionKey = (settings.religion && settings.religion.value ? String(settings.religion.value) : "islam").trim().toLowerCase();
     const relCfg = RELIGION_PRESETS[religionKey] || RELIGION_PRESETS.islam;
+    const khitanRelCfg = KHITAN_RELIGION_PRESETS[religionKey] || KHITAN_RELIGION_PRESETS.islam;
     const tzLabel = (settings.timezone_label && settings.timezone_label.value) || "WITA";
 
-    const groomFull = (settings.groom_name && settings.groom_name.value) || "Muhammad Nazril Mokodompit";
-    const brideFull = (settings.bride_name && settings.bride_name.value) || "Cici Puspitasari Dakotalot";
+    const groomFull = (settings.groom_name && settings.groom_name.value) || "Nama Mempelai Pria";
+    const brideFull = (settings.bride_name && settings.bride_name.value) || "Nama Mempelai Wanita";
     const groomNick = (settings.groom_nickname && settings.groom_nickname.value) || groomFull.split(" ")[0];
     const brideNick = (settings.bride_nickname && settings.bride_nickname.value) || brideFull.split(" ")[0];
     const khitanName = (settings.khitan_name && settings.khitan_name.value) || "Nama Anak";
@@ -357,15 +418,15 @@
       if (bismillahEl) bismillahEl.style.display = religionKey === "islam" ? "block" : "none";
       if (openGreetEl) openGreetEl.innerText = relCfg.openingGreeting;
       if (closeGreetEl) closeGreetEl.innerText = relCfg.closingGreeting;
-      if (heroQuestTagEl) heroQuestTagEl.innerText = "✦ Tasyakuran Khitanan ✦";
+      if (heroQuestTagEl) heroQuestTagEl.innerText = khitanRelCfg.badge;
       if (wishInputEl) wishInputEl.placeholder = "Tuliskan doa dan ucapan terbaik untuk ananda...";
       if (rsvpSubEl) rsvpSubEl.innerText = "Tinggalkan pesan doa restu dan konfirmasikan kehadiran Anda pada acara khitanan putra kami.";
 
-      document.getElementById("open-title").innerText = "Tasyakuran Khitanan";
-      document.getElementById("hero-title").innerText = "Tasyakuran Khitanan";
-      document.getElementById("intro-text").innerText = "Kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara tasyakuran khitanan putra kami:";
-      document.getElementById("ayat-text").innerText = '"Ya Tuhanku, jadikanlah aku dan anak cucuku orang-orang yang tetap mendirikan shalat, ya Tuhan kami, perkenankanlah doaku."';
-      document.getElementById("ayat-source").innerText = "- QS. Ibrahim 40 -";
+      document.getElementById("open-title").innerText = khitanRelCfg.title;
+      document.getElementById("hero-title").innerText = khitanRelCfg.title;
+      document.getElementById("intro-text").innerText = khitanRelCfg.intro;
+      document.getElementById("ayat-text").innerText = khitanRelCfg.ayat;
+      document.getElementById("ayat-source").innerText = khitanRelCfg.source;
 
       document.getElementById("wedding-ui").classList.add("hidden");
       document.getElementById("khitan-ui").classList.remove("hidden");
@@ -437,8 +498,8 @@
     document.getElementById("event-1-date").innerText = date1Str;
     document.getElementById("event-1-time").innerText = time1Str;
     const rawEvent1Name = (settings.event_1_name && settings.event_1_name.value ? settings.event_1_name.value : "").trim();
-    if (!isWedding && (!rawEvent1Name || rawEvent1Name === "Akad Nikah")) {
-      document.getElementById("event-1-name").innerText = "Walimatul Khitan";
+    if (!isWedding && (!rawEvent1Name || rawEvent1Name === "Akad Nikah" || (religionKey !== "islam" && rawEvent1Name === "Walimatul Khitan"))) {
+      document.getElementById("event-1-name").innerText = khitanRelCfg.defaultEvent1;
     } else if (isWedding && (!rawEvent1Name || rawEvent1Name === "Akad Nikah")) {
       document.getElementById("event-1-name").innerText = relCfg.defaultEvent1;
     } else if (rawEvent1Name) {
@@ -474,8 +535,8 @@
     document.getElementById("event-2-date").innerText = date2Str;
     document.getElementById("event-2-time").innerText = time2Str;
     const rawEvent2Name = (settings.event_2_name && settings.event_2_name.value ? settings.event_2_name.value : "").trim();
-    if (!isWedding && (!rawEvent2Name || rawEvent2Name === "Resepsi")) {
-      document.getElementById("event-2-name").innerText = "Syukuran Khitanan";
+    if (!isWedding && (!rawEvent2Name || rawEvent2Name === "Resepsi" || (religionKey !== "islam" && rawEvent2Name === "Syukuran Khitanan" && khitanRelCfg.defaultEvent2 !== "Syukuran Khitanan"))) {
+      document.getElementById("event-2-name").innerText = khitanRelCfg.defaultEvent2;
     } else if (rawEvent2Name) {
       document.getElementById("event-2-name").innerText = rawEvent2Name;
     }
@@ -495,10 +556,10 @@
 
     // Tanggal Utama & Countdown
     const mainDateStr = isEvent2Active && e2Start ? date2Str : date1Str;
-    const countdownTargetDate = isEvent2Active && e2Start ? e2Start : e1Start || "2026-05-20T11:00";
+    const countdownTargetDate = isEvent2Active && e2Start ? e2Start : e1Start || "2026-06-20T11:00";
     document.getElementById("open-date").innerText = mainDateStr;
     document.getElementById("hero-date").innerText = mainDateStr;
-    updateCountdown(countdownTargetDate);
+    updateCountdown(countdownTargetDate, tzLabel);
 
     // Lokasi & Google Maps
     if (settings.location_address && settings.location_address.value) {
@@ -518,9 +579,9 @@
     }
 
     // Amplop Digital / Gift
-    const bankName = (settings.gift_bank && settings.gift_bank.value) || "BSG";
-    const accNum = (settings.gift_acc && settings.gift_acc.value) || "02702090005226";
-    const accHolder = (settings.gift_name && settings.gift_name.value) || "Rina Buntuan";
+    const bankName = (settings.gift_bank && settings.gift_bank.value) || "BCA";
+    const accNum = (settings.gift_acc && settings.gift_acc.value) || "-";
+    const accHolder = (settings.gift_name && settings.gift_name.value) || "Nama Pemilik Rekening";
 
     document.getElementById("gift-bank").innerText = bankName;
     document.getElementById("rek1").value = accNum;
@@ -564,11 +625,14 @@
     }
 
     // Turut Mengundang
-    if (settings.turut_mengundang && settings.turut_mengundang.value) {
-      const turutEl = document.getElementById("turut-mengundang-text");
-      if (turutEl) {
-        turutEl.innerText = settings.turut_mengundang.value;
+    const turutEl = document.getElementById("turut-mengundang-text");
+    const turutVal = settings.turut_mengundang && settings.turut_mengundang.value ? settings.turut_mengundang.value.trim() : "";
+    if (turutEl) {
+      if (turutVal) {
+        turutEl.innerText = turutVal;
         formatTurutMengundang();
+      } else {
+        turutEl.replaceChildren();
       }
     }
 
@@ -603,7 +667,10 @@
 
     // Visibilitas Kolom (pada mode Khitanan, sembunyikan World Map & Lore Cerita Cinta)
     ["sec_lore_v", "sec_events_v", "sec_event_2_v", "sec_gallery_v", "sec_gift_v", "sec_wishes_v", "sec_turut_v"].forEach((key) => {
-      const shouldHide = (settings[key] && settings[key].visible === false) || (!isWedding && key === "sec_lore_v");
+      const shouldHide =
+        (settings[key] && settings[key].visible === false) ||
+        (!isWedding && key === "sec_lore_v") ||
+        (key === "sec_turut_v" && !turutVal);
       if (shouldHide) {
         document.querySelectorAll("." + key).forEach((el) => el.classList.add("hidden"));
       } else {
@@ -701,6 +768,22 @@
 
           div.appendChild(h4);
           div.appendChild(p);
+          if (w.time) {
+            const parsedTime = new Date(w.time);
+            if (!isNaN(parsedTime.getTime())) {
+              const timeEl = document.createElement("small");
+              timeEl.style.color = "var(--text-muted)";
+              timeEl.style.fontSize = "0.75rem";
+              timeEl.textContent = parsedTime.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              });
+              div.appendChild(timeEl);
+            }
+          }
           container.appendChild(div);
         });
       })
@@ -734,6 +817,9 @@
   // CANVAS GOLDEN DUST & FIREFLIES (60FPS)
   // =========================================================================
   function initFirefliesCanvas() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const canvas = document.getElementById("fireflies-canvas");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -742,7 +828,7 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const count = Math.min(48, Math.max(20, Math.floor(width / 32)));
+    const count = Math.min(40, Math.max(16, Math.floor(width / 36)));
     const particles = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -760,6 +846,10 @@
     });
 
     function tick() {
+      if (document.hidden) {
+        window.requestAnimationFrame(tick);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       const pStyle = window.NAOZI_PARTICLE_STYLE || "fireflies";
       const palette =
@@ -790,9 +880,12 @@
 
         const activeColor = i % 4 === 0 ? palette[1] : palette[0];
         const glowAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+        ctx.fillStyle = `rgba(${activeColor}, ${(glowAlpha * 0.22).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.fillStyle = `rgba(${activeColor}, ${glowAlpha.toFixed(2)})`;
-        ctx.shadowBlur = pStyle === "sparkles" ? 14 : 10;
-        ctx.shadowColor = `rgba(${activeColor}, 0.85)`;
 
         if (pStyle === "sparkles") {
           const s = p.r * 2.4;
@@ -821,7 +914,6 @@
           ctx.fill();
         }
       }
-      ctx.shadowBlur = 0;
       window.requestAnimationFrame(tick);
     }
     window.requestAnimationFrame(tick);
@@ -894,58 +986,55 @@
     initFirefliesCanvas();
     initScrollAndHud();
 
+    let hasCached = false;
     try {
       const cachedRaw = localStorage.getItem(CACHE_KEY);
       if (cachedRaw) {
         settings = JSON.parse(cachedRaw);
         renderPage();
+        hasCached = true;
       }
     } catch (e) {
       // Abaikan cache korup
     }
 
-    let isDone = false;
-    function completeInit() {
-      try {
-        renderPage();
-      } catch (e) {
-        console.error("Render error:", e);
-      } finally {
+    let preloaderClosed = false;
+    function closePreloaderOnce() {
+      if (!preloaderClosed) {
+        preloaderClosed = true;
         finishLoading();
-        loadWishes();
       }
     }
 
-    const safetyTimer = setTimeout(function () {
-      if (!isDone) {
-        isDone = true;
-        completeInit();
-      }
-    }, 4500);
+    const safetyTimer = setTimeout(closePreloaderOnce, 6000);
 
     apiGet("getSettings", { event: EVENT_ID })
       .then((data) => {
-        if (!isDone) {
-          isDone = true;
-          clearTimeout(safetyTimer);
-          if (data && !data.error) {
-            settings = data;
-            try {
-              localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-            } catch (e) {
-              // Abaikan jika storage penuh
-            }
+        clearTimeout(safetyTimer);
+        if (data && !data.error) {
+          settings = data;
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+          } catch (e) {
+            // Abaikan jika storage penuh
           }
-          completeInit();
+          try {
+            renderPage();
+          } catch (e) {
+            console.error("Render error:", e);
+          }
         }
+        closePreloaderOnce();
+        loadWishes();
       })
       .catch((err) => {
-        if (!isDone) {
-          isDone = true;
-          clearTimeout(safetyTimer);
-          console.warn("Menggunakan pengaturan bawaan tema:", err.message);
-          completeInit();
+        clearTimeout(safetyTimer);
+        console.warn("Gagal memuat pengaturan acara:", err.message);
+        closePreloaderOnce();
+        if (!hasCached) {
+          showAlert("info", "Informasi Undangan", err.message);
         }
+        loadWishes();
       });
   });
 })();

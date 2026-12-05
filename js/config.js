@@ -26,10 +26,31 @@ function sanitizeUrl(url, fallback) {
   const fb = fallback || "";
   if (!url) return fb;
   const clean = toRawUrl(url);
+  if (/['"()<>\\]/.test(clean)) {
+    return fb;
+  }
   if (/^(https?:\/\/|img\/|audio\/|assets\/|\.\/)/i.test(clean)) {
     return clean;
   }
   return fb;
+}
+
+function parseEventDateWithTz(dateStr, tzLabel) {
+  if (!dateStr) return null;
+  const str = String(dateStr).trim();
+  if (!str) return null;
+  if (/(Z|[+-]\d{2}:?\d{2})$/i.test(str)) {
+    const parsed = new Date(str);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const offsetMap = { WIB: "+07:00", WITA: "+08:00", WIT: "+09:00" };
+  const tzKey = String(tzLabel || "WITA").trim().toUpperCase();
+  const offset = offsetMap[tzKey] || "+08:00";
+  const normalized = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(str) ? `${str}:00${offset}` : str;
+  const d = new Date(normalized);
+  if (!isNaN(d.getTime())) return d;
+  const fallback = new Date(str);
+  return isNaN(fallback.getTime()) ? null : fallback;
 }
 
 function escapeHtml(str) {
@@ -54,7 +75,8 @@ function buildDefaultWaTemplate(type, religion) {
   const g = greetings[rel] || greetings.islam;
 
   if (isKhitan) {
-    return `${g.open}\n\nKepada Yth. [nama],\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Tasyakuran Khitanan putra kami.\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu untuk ananda.\n\n${g.close}`;
+    const khitanTitle = rel === "islam" ? "acara Tasyakuran Khitanan putra kami" : "acara Khitanan putra kami";
+    return `${g.open}\n\nKepada Yth. [nama],\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri ${khitanTitle}.\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu untuk ananda.\n\n${g.close}`;
   }
 
   const eventLabel = {

@@ -718,14 +718,18 @@ function loadDynamicFonts(headingFont, bodyFont) {
     }
   }
 
-  if (headingFont) {
-    document.documentElement.style.setProperty("--font-heading", `"${headingFont}", cursive, serif`);
-    document.documentElement.style.setProperty("--font-display", `"${headingFont}", "Cinzel", Georgia, serif`);
+  const cleanFont = (f) => String(f || "").replace(/["';{}<>]/g, "").trim();
+  const safeHeading = cleanFont(headingFont);
+  const safeBody = cleanFont(bodyFont);
+
+  if (safeHeading) {
+    document.documentElement.style.setProperty("--font-heading", `"${safeHeading}", cursive, serif`);
+    document.documentElement.style.setProperty("--font-display", `"${safeHeading}", "Cinzel", Georgia, serif`);
   }
-  if (bodyFont) {
-    document.documentElement.style.setProperty("--font-body", `"${bodyFont}", sans-serif`);
-    document.documentElement.style.setProperty("--font-sans", `"${bodyFont}", -apple-system, BlinkMacSystemFont, sans-serif`);
-    document.documentElement.style.setProperty("--font-ui-caps", `"${bodyFont}", "Plus Jakarta Sans", sans-serif`);
+  if (safeBody) {
+    document.documentElement.style.setProperty("--font-body", `"${safeBody}", sans-serif`);
+    document.documentElement.style.setProperty("--font-sans", `"${safeBody}", -apple-system, BlinkMacSystemFont, sans-serif`);
+    document.documentElement.style.setProperty("--font-ui-caps", `"${safeBody}", "Plus Jakarta Sans", sans-serif`);
   }
 }
 
@@ -869,8 +873,8 @@ function buildDividerSvg(styleType, variant, flip) {
 
   return `
     <svg class="bg-wakwak divider-svg" style="display:block; ${rotateStyle}" viewBox="0 0 1440 140" xmlns="http://www.w3.org/2000/svg">
-      <path fill="url(#sw-grad-0)" d="M0,88 C240,140 480,20 720,64 C960,108 1200,32 1440,72 L1440,140 L0,140 Z"></path>
-      <path fill="url(#sw-grad-1)" opacity="0.85" d="M0,108 C300,40 600,130 900,72 C1150,24 1320,88 1440,96 L1440,140 L0,140 Z"></path>
+      <path fill="var(--gold-antique, var(--color-primary))" fill-opacity="0.24" d="M0,88 C240,140 480,20 720,64 C960,108 1200,32 1440,72 L1440,140 L0,140 Z"></path>
+      <path fill="var(--cyan-ethereal, var(--color-secondary))" fill-opacity="0.2" d="M0,108 C300,40 600,130 900,72 C1150,24 1320,88 1440,96 L1440,140 L0,140 Z"></path>
     </svg>`;
 }
 
@@ -1277,9 +1281,11 @@ function applyThemeFromSettings(settings) {
       root.style.getPropertyValue("--cyan-ethereal").trim()
     );
 
+    const religionKey = (settings.religion && settings.religion.value ? String(settings.religion.value) : "islam").trim().toLowerCase();
+    const isNonIslamSacralWedding = !isKhitan && genreKey === "sacral-sanctuary" && religionKey !== "islam";
     const mapText = isKhitan
       ? {
-          "ui-crest-badge": "✦ Tasyakuran Khitanan ✦",
+          "ui-crest-badge": religionKey === "islam" ? "✦ Tasyakuran Khitanan ✦" : "✦ Undangan Khitanan ✦",
           "btn-open-text": genreCfg.startBtn === "Open Our Story" ? "Buka Undangan" : genreCfg.startBtn,
           "ui-guild-tag": "Profil Anak",
           "ui-guild-title": "Putra Tercinta Kami",
@@ -1293,14 +1299,14 @@ function applyThemeFromSettings(settings) {
           "ui-rsvp-title": "Ucapan & RSVP",
         }
       : {
-          "ui-crest-badge": genreCfg.crest,
+          "ui-crest-badge": isNonIslamSacralWedding ? "✧ Sacred Celebration ✧" : genreCfg.crest,
           "btn-open-text": genreCfg.startBtn,
           "ui-guild-tag": genreCfg.guildTag,
           "ui-guild-title": genreCfg.guildTitle,
           "ui-lore-tag": genreCfg.loreTag,
           "ui-lore-title": genreCfg.loreTitle,
           "ui-quest-tag": genreCfg.questTag,
-          "ui-quest-title": genreCfg.questTitle,
+          "ui-quest-title": isNonIslamSacralWedding ? "Rangkaian Acara" : genreCfg.questTitle,
           "ui-relic-tag": genreCfg.relicTag,
           "ui-relic-title": genreCfg.relicTitle,
           "ui-chest-tag": genreCfg.chestTag,
