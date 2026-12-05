@@ -415,7 +415,11 @@
     const rsvpSubEl = document.getElementById("rsvp-subtitle");
 
     if (!isWedding) {
-      if (bismillahEl) bismillahEl.style.display = religionKey === "islam" ? "block" : "none";
+      if (bismillahEl) {
+        const showBis = religionKey === "islam";
+        bismillahEl.style.display = showBis ? "block" : "none";
+        bismillahEl.classList.toggle("hidden", !showBis);
+      }
       if (openGreetEl) openGreetEl.innerText = relCfg.openingGreeting;
       if (closeGreetEl) closeGreetEl.innerText = relCfg.closingGreeting;
       if (heroQuestTagEl) heroQuestTagEl.innerText = khitanRelCfg.badge;
@@ -434,7 +438,11 @@
       document.getElementById("khitan-parents").innerText = (settings.khitan_parents && settings.khitan_parents.value) || "";
       document.getElementById("khitan-img").src = sanitizeUrl(settings.khitan_photo && settings.khitan_photo.value, "img/img9.jpg");
     } else {
-      if (bismillahEl) bismillahEl.style.display = relCfg.showBismillah ? "block" : "none";
+      if (bismillahEl) {
+        const showBis = Boolean(relCfg.showBismillah);
+        bismillahEl.style.display = showBis ? "block" : "none";
+        bismillahEl.classList.toggle("hidden", !showBis);
+      }
       if (openGreetEl) openGreetEl.innerText = relCfg.openingGreeting;
       if (closeGreetEl) closeGreetEl.innerText = relCfg.closingGreeting;
       if (heroQuestTagEl) heroQuestTagEl.innerText = "✦ Main Quest Unlocked ✦";
@@ -675,6 +683,39 @@
         document.querySelectorAll("." + key).forEach((el) => el.classList.add("hidden"));
       } else {
         document.querySelectorAll("." + key).forEach((el) => el.classList.remove("hidden"));
+      }
+    });
+
+    // Terapkan Teks Kustom Opsional dari Editor (jika diisi, timpa teks bawaan template)
+    const customTextMap = {
+      custom_open_title: ["open-title", "hero-title"],
+      custom_hero_badge: ["ui-crest-badge", "hero-quest-tag"],
+      custom_ayat_text: ["ayat-text"],
+      custom_ayat_source: ["ayat-source"],
+      custom_guild_tag: ["ui-guild-tag"],
+      custom_guild_title: ["ui-guild-title"],
+      custom_profile_greeting: ["profile-greeting"],
+      custom_intro_text: ["intro-text"],
+      custom_quest_tag: ["ui-quest-tag"],
+      custom_quest_title: ["ui-quest-title"],
+      custom_relic_tag: ["ui-relic-tag"],
+      custom_relic_title: ["ui-relic-title"],
+      custom_chest_tag: ["ui-chest-tag"],
+      custom_chest_title: ["ui-chest-title"],
+      custom_gift_subtitle: ["gift-subtitle"],
+      custom_rsvp_tag: ["ui-rsvp-tag"],
+      custom_rsvp_title: ["ui-rsvp-title"],
+      custom_rsvp_subtitle: ["rsvp-subtitle"],
+      custom_closing_text: ["closing-text"],
+      custom_closing_greeting: ["closing-greeting"],
+    };
+    Object.keys(customTextMap).forEach((settingKey) => {
+      const val = settings[settingKey] && settings[settingKey].value ? String(settings[settingKey].value).trim() : "";
+      if (val) {
+        customTextMap[settingKey].forEach((elId) => {
+          const el = document.getElementById(elId);
+          if (el) el.innerText = val;
+        });
       }
     });
   }
