@@ -302,6 +302,71 @@
             </div>
         </div>
 
+        <!-- Custom Template Texts Section (Opsional) -->
+        <h2>Teks &amp; Kata-Kata Template (Opsional)</h2>
+        <div class="card">
+            <p class="hint" style="margin-top: 0; margin-bottom: 12px;">Kosongkan kolom di bawah jika ingin tetap menggunakan teks otomatis bawaan tema &amp; agama. Isi hanya bagian yang ingin Anda ubah kata-katanya.</p>
+            <details style="border: 1px solid #e5e5ea; border-radius: 10px; padding: 10px 12px; background: #fafafc;">
+                <summary style="cursor: pointer; font-weight: 700; color: #3a3a4c; font-size: 14px;">Buka Editor Kata-Kata Kustom Semua Bagian</summary>
+                <div style="margin-top: 14px;">
+                    <div class="form-group">
+                        <label>Sampul &amp; Header Utama</label>
+                        <input type="text" id="custom_open_title" placeholder="Judul Sampul/Hero (Contoh: The Wedding of / Undangan Khitanan)">
+                        <input type="text" id="custom_hero_badge" placeholder="Badge Atas Sampul/Hero (Contoh: ✦ Undangan Resmi ✦)" style="margin-top: 6px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Kutipan / Ayat / Doa Pembuka</label>
+                        <textarea id="custom_ayat_text" rows="3" placeholder="Teks kutipan ayat, doa, atau kata mutiara pembuka (opsional)"></textarea>
+                        <input type="text" id="custom_ayat_source" placeholder="Sumber Kutipan (Contoh: - QS. Ar-Rum 21 - atau - Doa Orang Tua -)" style="margin-top: 6px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Bagian Profil (Mempelai / Anak)</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="custom_guild_tag" placeholder="Tag Kecil (Contoh: Profil)">
+                            <input type="text" id="custom_guild_title" placeholder="Judul Bagian (Contoh: Mempelai Berbahagia)">
+                        </div>
+                        <input type="text" id="custom_profile_greeting" placeholder="Salam Pembuka (Contoh: Assalamualaikum Wr. Wb. / Salam Sejahtera)" style="margin-top: 6px;">
+                        <textarea id="custom_intro_text" rows="2" placeholder="Kalimat Pengantar Undangan (Contoh: Kami mengundang Bapak/Ibu/Saudara/i...)" style="margin-top: 6px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bagian Waktu &amp; Lokasi Acara</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="custom_quest_tag" placeholder="Tag Kecil (Contoh: Rangkaian Acara)">
+                            <input type="text" id="custom_quest_title" placeholder="Judul Bagian (Contoh: Jadwal &amp; Lokasi)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bagian Galeri Foto</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="custom_relic_tag" placeholder="Tag Kecil (Contoh: Galeri)">
+                            <input type="text" id="custom_relic_title" placeholder="Judul Bagian (Contoh: Momen Bahagia)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bagian Amplop Digital / Tanda Kasih</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="custom_chest_tag" placeholder="Tag Kecil (Contoh: Tanda Kasih)">
+                            <input type="text" id="custom_chest_title" placeholder="Judul Bagian (Contoh: Amplop Digital)">
+                        </div>
+                        <textarea id="custom_gift_subtitle" rows="2" placeholder="Kalimat Pengantar Amplop Digital (opsional)" style="margin-top: 6px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bagian Ucapan &amp; RSVP</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="custom_rsvp_tag" placeholder="Tag Kecil (Contoh: Doa &amp; Kehadiran)">
+                            <input type="text" id="custom_rsvp_title" placeholder="Judul Bagian (Contoh: Ucapan &amp; RSVP)">
+                        </div>
+                        <textarea id="custom_rsvp_subtitle" rows="2" placeholder="Kalimat Pengantar Form Ucapan (opsional)" style="margin-top: 6px;"></textarea>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Bagian Salam Penutup</label>
+                        <textarea id="custom_closing_text" rows="3" placeholder="Paragraf Terima Kasih Penutup (opsional)"></textarea>
+                        <input type="text" id="custom_closing_greeting" placeholder="Salam Penutup (Contoh: Wassalamualaikum Wr. Wb. / Terima Kasih)" style="margin-top: 6px;">
+                    </div>
+                </div>
+            </details>
+        </div>
+
         <button class="btn-save" id="saveBtn" onclick="saveData()">Simpan Semua Perubahan</button>
     </div>
 
