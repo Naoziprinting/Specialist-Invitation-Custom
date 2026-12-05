@@ -1225,7 +1225,7 @@ body.start-locked {
 }
 
 /* ==========================================================================
-   TREASURE CHEST (INTERACTIVE DIGITAL GIFT)
+   DIGITAL GIFT / AMPLOP DIGITAL
    ========================================================================== */
 .chest-stage {
   max-width: 520px;
@@ -1233,46 +1233,8 @@ body.start-locked {
   text-align: center;
 }
 
-.chest-trigger-box {
-  cursor: pointer;
-  padding: 36px 24px;
-  border-radius: 16px;
-  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(18, 24, 27, 0.9) 70%);
-  border: 1px dashed rgba(212, 175, 55, 0.55);
-  transition: all 0.3s ease;
-}
-
-.chest-trigger-box:hover {
-  transform: translateY(-4px);
-  border-style: solid;
-  box-shadow: 0 0 36px rgba(212, 175, 55, 0.25);
-}
-
-.chest-icon-anim {
-  display: inline-grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: rgba(212, 175, 55, 0.15);
-  border: 2px solid var(--gold-antique);
-  color: var(--gold-bright);
-  margin-bottom: 14px;
-  animation: btnPulse 2.4s infinite;
-}
-
 .chest-loot-panel {
-  display: none;
-  animation: lootReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.chest-loot-panel.is-open {
   display: block;
-}
-
-@keyframes lootReveal {
-  0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .norek-input {
@@ -1804,10 +1766,6 @@ body.theme-light-mode .norek-input {
 
 body.theme-light-mode .map-frame-wrap iframe {
   filter: none;
-}
-
-body.theme-light-mode .chest-trigger-box {
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.95) 0%, var(--bg-void) 100%);
 }
 
 body.theme-light-mode .hero-portrait-wrap img {
